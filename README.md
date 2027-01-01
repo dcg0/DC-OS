@@ -1,3 +1,5 @@
+![DC-OS](assets/dc-os-header.png)
+
 # DC-OS
 
 Sistema live/instalable para equipos amd64, basado en Debian 13.
