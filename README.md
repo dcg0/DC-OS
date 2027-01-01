@@ -6,8 +6,14 @@ Sistema live/instalable para equipos amd64, basado en Debian 13.
 
 La ISO supera el límite por archivo de GitHub Releases y se distribuye en dos partes. Descarga **ambas partes** y `SHA256SUMS` desde [Releases](https://github.com/dcg0/DC-OS/releases), colócalas en el mismo directorio y reconstruye la imagen:
 
+En una terminal Bash, pega este bloque. Busca las partes y el manifiesto en `~/Downloads` o `~/Descargas`, reconstruye la ISO y verifica sus hashes:
+
 ```sh
-cat DC-OS-1.0-Debian13-amd64-r3.iso.part00 DC-OS-1.0-Debian13-amd64-r3.iso.part01 > DC-OS-1.0-Debian13-amd64-r3.iso
+FILE='DC-OS-1.0-Debian13-amd64-r3.iso'
+DIR="$HOME/Downloads"
+if [ ! -f "$DIR/$FILE.part00" ] || [ ! -f "$DIR/$FILE.part01" ]; then DIR="$HOME/Descargas"; fi
+cd "$DIR" &&
+cat "$FILE.part00" "$FILE.part01" > "$FILE" &&
 sha256sum -c SHA256SUMS
 ```
 
